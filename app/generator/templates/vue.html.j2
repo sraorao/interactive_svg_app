@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SVG - Vue 3</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+        }
+        #app {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+        }
+        #app > div {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            cursor: default;
+        }
+        {{ css_highlight }}
+        {% if dim_others %}
+        .dimmed {
+            opacity: 0.3;
+            transition: opacity 0.2s ease;
+        }
+        {% endif %}
+        [data-links] {
+            cursor: pointer;
+        }
+        {% if legend %}
+        #legend {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            max-width: 400px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            font-size: 14px;
+            line-height: 1.6;
+            z-index: 1000;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        #legend h1, #legend h2, #legend h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        #legend h1 { font-size: 18px; }
+        #legend h2 { font-size: 16px; }
+        #legend h3 { font-size: 14px; }
+        #legend p {
+            margin: 8px 0;
+            color: #555;
+        }
+        #legend ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+        #legend li {
+            margin: 4px 0;
+        }
+        #legend code {
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        #legend a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        #legend a:hover {
+            text-decoration: underline;
+        }
+        #legend-toggle {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 8px 15px;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            cursor: pointer;
+            font-size: 14px;
+            z-index: 1001;
+        }
+        #legend-toggle:hover {
+            background: #f0f0f0;
+        }
+        {% endif %}
+    </style>
+</head>
+<body>
+    <div id="app">
+        <svg-viewer></svg-viewer>
+        {% if legend %}
+        <legend-component></legend-component>
+        {% endif %}
+    </div>
+
+    <!-- Vue 3 bundled inline -->
+    <script>
+        {{ vue_js|safe }}
+    </script>
+
+    {% if zoom_utils_js %}
+    <script>
+        {{ zoom_utils_js|safe }}
+    </script>
+    {% endif %}
+
+    <script>
+        const { createApp, ref, onMounted, nextTick } = Vue;
+
+        const SvgViewer = {
+            template: `
+                <div ref="container" v-html="svgMarkup"></div>
+            `,
+            setup() {
+                const container = ref(null);
+                // Use a div to avoid template string issues
+                const svgMarkup = ref({{ inline_svg|tojson }});
+                const activeSource = ref(null);
+
+                const PERSIST_ON_CLICK = {{ persist|tojson }};
+                const ZOOM_ON_CLICK = {{ zoom_click|tojson }};
+                const DIM_OTHERS = {{ dim_others|tojson }};
+                const ZOOM_WHEEL_DRAG = {{ zoom_wheel|tojson }};
+                const INTERACTION_MODE = {{ interaction_mode|tojson }};
+
+                function getLinksForElement(elem) {
+                    // Get link IDs based on interaction mode
+                    let linkIds = [];
+
+                    if (INTERACTION_MODE === 'multi-way') {
+                        // Multi-way: get all connected elements
+                        const groupLinks = elem.getAttribute('data-links-group');
+                        if (groupLinks) {
+                            linkIds = groupLinks.split(',').map(s => s.trim());
+                        }
+                    } else if (INTERACTION_MODE === 'two-way') {
+                        // Two-way: get forward and reverse links
+                        const forward = elem.getAttribute('data-links');
+                        const reverse = elem.getAttribute('data-links-reverse');
+
+                        if (forward) linkIds.push(...forward.split(',').map(s => s.trim()));
+                        if (reverse) linkIds.push(...reverse.split(',').map(s => s.trim()));
+                    } else {
+                        // One-way (default): only forward links
+                        const links = elem.getAttribute('data-links');
+                        if (links) {
+                            linkIds = links.split(',').map(s => s.trim());
+                        }
+                    }
+
+                    return linkIds.filter(id => id);
+                }
+
+                function highlightLinks(sourceNode) {
+                    const svg = container.value.querySelector('svg');
+                    const targetIds = getLinksForElement(sourceNode);
+                    if (targetIds.length === 0) return;
+
+                    const targets = [];
+
+                    // Add highlight to source and all its children
+                    sourceNode.classList.add('hl');
+                    sourceNode.querySelectorAll('*').forEach(child => child.classList.add('hl'));
+
+                    // Add highlight to targets and all their children
+                    targetIds.forEach(id => {
+                        const target = svg.querySelector(`#${CSS.escape(id)}`);
+                        if (target) {
+                            target.classList.add('hl');
+                            // Also highlight all children (for group elements)
+                            target.querySelectorAll('*').forEach(child => child.classList.add('hl'));
+                            targets.push(target);
+                        }
+                    });
+
+                    // Dim others if enabled
+                    if (DIM_OTHERS) {
+                        const allElements = svg.querySelectorAll('[id]');
+                        allElements.forEach(elem => {
+                            if (!elem.classList.contains('hl')) {
+                                elem.classList.add('dimmed');
+                            }
+                        });
+                    }
+
+                    // Zoom to selection if enabled
+                    if (ZOOM_ON_CLICK && typeof SVGZoomUtil !== 'undefined') {
+                        const elementsToZoom = [sourceNode, ...targets];
+                        SVGZoomUtil.zoomToElements(svg, elementsToZoom);
+                    }
+                }
+
+                function clearHighlights() {
+                    if (!container.value) return;
+
+                    const svg = container.value.querySelector('svg');
+                    if (!svg) return;
+
+                    const highlighted = svg.querySelectorAll('.hl');
+                    highlighted.forEach(elem => elem.classList.remove('hl'));
+
+                    if (DIM_OTHERS) {
+                        const dimmed = svg.querySelectorAll('.dimmed');
+                        dimmed.forEach(elem => elem.classList.remove('dimmed'));
+                    }
+                }
+
+                function setupInteractivity() {
+                    if (!container.value) return;
+
+                    const svg = container.value.querySelector('svg');
+                    if (!svg) return;
+
+                    // Get all interactive elements based on mode
+                    let selector = '[data-links]';
+                    if (INTERACTION_MODE === 'two-way') {
+                        selector = '[data-links], [data-links-reverse]';
+                    } else if (INTERACTION_MODE === 'multi-way') {
+                        selector = '[data-links-group]';
+                    }
+                    const interactiveElements = svg.querySelectorAll(selector);
+
+                    // Initialize zoom if enabled
+                    {% if zoom_wheel %}
+                    if (ZOOM_WHEEL_DRAG && typeof svgPanZoom !== 'undefined') {
+                        svgPanZoom(svg, {
+                            zoomEnabled: true,
+                            controlIconsEnabled: false,
+                            fit: true,
+                            center: true
+                        });
+                    }
+                    {% endif %}
+
+                    // Event handlers
+                    interactiveElements.forEach(elem => {
+                        // Make interactive elements look clickable
+                        elem.style.cursor = 'pointer';
+
+                        // Hover to highlight (always enabled)
+                        elem.addEventListener('mouseenter', () => {
+                            // Only highlight on hover if no persistent source is active
+                            if (!activeSource.value) {
+                                highlightLinks(elem);
+                            }
+                        });
+
+                        elem.addEventListener('mouseleave', () => {
+                            // Only clear on hover-out if no persistent source is active
+                            if (!activeSource.value) {
+                                clearHighlights();
+                            }
+                        });
+
+                        // Click to toggle (if persist enabled)
+                        if (PERSIST_ON_CLICK) {
+                            elem.addEventListener('click', (e) => {
+                                e.stopPropagation();
+                                if (activeSource.value === elem) {
+                                    clearHighlights();
+                                    activeSource.value = null;
+                                } else {
+                                    clearHighlights();
+                                    highlightLinks(elem);
+                                    activeSource.value = elem;
+                                }
+                            });
+                        }
+
+                        // Keyboard support for accessibility
+                        {% if a11y %}
+                        elem.addEventListener('keydown', (e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                if (PERSIST_ON_CLICK) {
+                                    if (activeSource.value === elem) {
+                                        clearHighlights();
+                                        activeSource.value = null;
+                                    } else {
+                                        clearHighlights();
+                                        highlightLinks(elem);
+                                        activeSource.value = elem;
+                                    }
+                                } else {
+                                    highlightLinks(elem);
+                                }
+                            }
+                        });
+                        {% endif %}
+                    });
+
+                    // Click outside to clear (for persist mode)
+                    if (PERSIST_ON_CLICK) {
+                        svg.addEventListener('click', () => {
+                            clearHighlights();
+                            activeSource.value = null;
+                        });
+                    }
+                }
+
+                onMounted(() => {
+                    nextTick(() => {
+                        setupInteractivity();
+                    });
+                });
+
+                return {
+                    container,
+                    svgMarkup
+                };
+            }
+        };
+
+        {% if legend %}
+        const LegendComponent = {
+            template: `
+                <div>
+                    <button id="legend-toggle" @click="toggleLegend">
+                        {% raw %}{{ legendVisible ? '✖ Close' : '📖 Legend' }}{% endraw %}
+                    </button>
+                    <div id="legend" v-show="legendVisible" v-html="legendHtml"></div>
+                </div>
+            `,
+            setup() {
+                const legendVisible = ref(false);
+                const legendHtml = ref({{ legend|tojson }});
+
+                function toggleLegend() {
+                    legendVisible.value = !legendVisible.value;
+                }
+
+                return {
+                    legendVisible,
+                    legendHtml,
+                    toggleLegend
+                };
+            }
+        };
+        {% endif %}
+
+        const app = createApp({
+            components: {
+                SvgViewer{% if legend %},
+                LegendComponent{% endif %}
+            }
+        });
+
+        app.mount('#app');
+    </script>
+</body>
+</html>

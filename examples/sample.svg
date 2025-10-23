@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <style>
+      .shape { stroke: #333; stroke-width: 2; }
+      .label { font-family: Arial, sans-serif; font-size: 14px; fill: #333; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f0f0f0"/>
+
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">
+    Interactive SVG Demo
+  </text>
+
+  <!-- Left Panel: Sources -->
+  <g id="left-panel">
+    <text x="100" y="80" class="label" font-weight="bold">Click these shapes:</text>
+
+    <circle id="button-red" class="shape" cx="100" cy="120" r="30" fill="#ff6b6b"/>
+    <text x="100" y="165" text-anchor="middle" class="label">Red</text>
+
+    <rect id="button-blue" class="shape" x="70" y="200" width="60" height="60" fill="#4ecdc4"/>
+    <text x="100" y="285" text-anchor="middle" class="label">Blue</text>
+
+    <polygon id="button-green" class="shape" points="100,320 130,370 70,370" fill="#95e1d3"/>
+    <text x="100" y="395" text-anchor="middle" class="label">Green</text>
+
+    <ellipse id="button-multi" class="shape" cx="100" cy="450" rx="35" ry="25" fill="#ffd93d"/>
+    <text x="100" y="495" text-anchor="middle" class="label">Multi</text>
+  </g>
+
+  <!-- Right Panel: Targets -->
+  <g id="right-panel">
+    <text x="500" y="80" class="label" font-weight="bold">Linked elements light up:</text>
+
+    <!-- Row 1 -->
+    <circle id="target-circle-1" class="shape" cx="400" cy="150" r="25" fill="#fff" opacity="0.7"/>
+    <text id="label-circle-1" x="400" y="155" text-anchor="middle" class="label">C1</text>
+
+    <circle id="target-circle-2" class="shape" cx="500" cy="150" r="25" fill="#fff" opacity="0.7"/>
+    <text id="label-circle-2" x="500" y="155" text-anchor="middle" class="label">C2</text>
+
+    <circle id="target-circle-3" class="shape" cx="600" cy="150" r="25" fill="#fff" opacity="0.7"/>
+    <text id="label-circle-3" x="600" y="155" text-anchor="middle" class="label">C3</text>
+
+    <!-- Row 2 -->
+    <rect id="target-rect-1" class="shape" x="375" y="220" width="50" height="50" fill="#fff" opacity="0.7"/>
+    <text id="label-rect-1" x="400" y="250" text-anchor="middle" class="label">R1</text>
+
+    <rect id="target-rect-2" class="shape" x="475" y="220" width="50" height="50" fill="#fff" opacity="0.7"/>
+    <text id="label-rect-2" x="500" y="250" text-anchor="middle" class="label">R2</text>
+
+    <rect id="target-rect-3" class="shape" x="575" y="220" width="50" height="50" fill="#fff" opacity="0.7"/>
+    <text id="label-rect-3" x="600" y="250" text-anchor="middle" class="label">R3</text>
+
+    <!-- Row 3 -->
+    <polygon id="target-tri-1" class="shape" points="400,320 425,360 375,360" fill="#fff" opacity="0.7"/>
+    <text id="label-tri-1" x="400" y="380" text-anchor="middle" class="label">T1</text>
+
+    <polygon id="target-tri-2" class="shape" points="500,320 525,360 475,360" fill="#fff" opacity="0.7"/>
+    <text id="label-tri-2" x="500" y="380" text-anchor="middle" class="label">T2</text>
+
+    <polygon id="target-tri-3" class="shape" points="600,320 625,360 575,360" fill="#fff" opacity="0.7"/>
+    <text id="label-tri-3" x="600" y="380" text-anchor="middle" class="label">T3</text>
+
+    <!-- Row 4 -->
+    <ellipse id="target-oval-1" class="shape" cx="400" cy="450" rx="30" ry="20" fill="#fff" opacity="0.7"/>
+    <text id="label-oval-1" x="400" y="455" text-anchor="middle" class="label">O1</text>
+
+    <ellipse id="target-oval-2" class="shape" cx="500" cy="450" rx="30" ry="20" fill="#fff" opacity="0.7"/>
+    <text id="label-oval-2" x="500" y="455" text-anchor="middle" class="label">O2</text>
+
+    <ellipse id="target-oval-3" class="shape" cx="600" cy="450" rx="30" ry="20" fill="#fff" opacity="0.7"/>
+    <text id="label-oval-3" x="600" y="455" text-anchor="middle" class="label">O3</text>
+  </g>
+
+  <!-- Instructions -->
+  <text x="400" y="550" text-anchor="middle" class="label" font-style="italic" fill="#666">
+    Click or hover over the colored shapes on the left to highlight their linked elements
+  </text>
+</svg>

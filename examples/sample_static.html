@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SVG - Static</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+        }
+        #svg-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+        }
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+            cursor: default;
+        }
+        .hl {
+    stroke: currentColor;
+    stroke-width: 3;
+    filter: brightness(1.35);
+    vector-effect: non-scaling-stroke;
+}
+        
+        [data-links] {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="svg-container">
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <style>
+      .shape { stroke: #333; stroke-width: 2; }
+      .label { font-family: Arial, sans-serif; font-size: 14px; fill: #333; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f0f0f0"/>
+
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">
+    Interactive SVG Demo
+  </text>
+
+  <!-- Left Panel: Sources -->
+  <g id="left-panel">
+    <text x="100" y="80" class="label" font-weight="bold">Click these shapes:</text>
+
+    <circle id="button-red" class="shape" cx="100" cy="120" r="30" fill="#ff6b6b" data-links="target-circle-1,target-circle-2,target-circle-3,label-circle-1,label-circle-2,label-circle-3"/>
+    <text x="100" y="165" text-anchor="middle" class="label">Red</text>
+
+    <rect id="button-blue" class="shape" x="70" y="200" width="60" height="60" fill="#4ecdc4" data-links="target-rect-1,target-rect-2,target-rect-3,label-rect-1,label-rect-2,label-rect-3"/>
+    <text x="100" y="285" text-anchor="middle" class="label">Blue</text>
+
+    <polygon id="button-green" class="shape" points="100,320 130,370 70,370" fill="#95e1d3" data-links="target-tri-1,target-tri-2,target-tri-3,label-tri-1,label-tri-2,label-tri-3"/>
+    <text x="100" y="395" text-anchor="middle" class="label">Green</text>
+
+    <ellipse id="button-multi" class="shape" cx="100" cy="450" rx="35" ry="25" fill="#ffd93d" data-links="target-oval-1,target-oval-2,target-oval-3,label-oval-1,label-oval-2,label-oval-3,target-circle-1,target-rect-1,target-tri-1"/>
+    <text x="100" y="495" text-anchor="middle" class="label">Multi</text>
+  </g>
+
+  <!-- Right Panel: Targets -->
+  <g id="right-panel">
+    <text x="500" y="80" class="label" font-weight="bold">Linked elements light up:</text>
+
+    <!-- Row 1 -->
+    <circle id="target-circle-1" class="shape" cx="400" cy="150" r="25" fill="#fff" opacity="0.7"/>
+    <text id="label-circle-1" x="400" y="155" text-anchor="middle" class="label">C1</text>
+
+    <circle id="target-circle-2" class="shape" cx="500" cy="150" r="25" fill="#fff" opacity="0.7"/>
+    <text id="label-circle-2" x="500" y="155" text-anchor="middle" class="label">C2</text>
+
+    <circle id="target-circle-3" class="shape" cx="600" cy="150" r="25" fill="#fff" opacity="0.7"/>
+    <text id="label-circle-3" x="600" y="155" text-anchor="middle" class="label">C3</text>
+
+    <!-- Row 2 -->
+    <rect id="target-rect-1" class="shape" x="375" y="220" width="50" height="50" fill="#fff" opacity="0.7"/>
+    <text id="label-rect-1" x="400" y="250" text-anchor="middle" class="label">R1</text>
+
+    <rect id="target-rect-2" class="shape" x="475" y="220" width="50" height="50" fill="#fff" opacity="0.7"/>
+    <text id="label-rect-2" x="500" y="250" text-anchor="middle" class="label">R2</text>
+
+    <rect id="target-rect-3" class="shape" x="575" y="220" width="50" height="50" fill="#fff" opacity="0.7"/>
+    <text id="label-rect-3" x="600" y="250" text-anchor="middle" class="label">R3</text>
+
+    <!-- Row 3 -->
+    <polygon id="target-tri-1" class="shape" points="400,320 425,360 375,360" fill="#fff" opacity="0.7"/>
+    <text id="label-tri-1" x="400" y="380" text-anchor="middle" class="label">T1</text>
+
+    <polygon id="target-tri-2" class="shape" points="500,320 525,360 475,360" fill="#fff" opacity="0.7"/>
+    <text id="label-tri-2" x="500" y="380" text-anchor="middle" class="label">T2</text>
+
+    <polygon id="target-tri-3" class="shape" points="600,320 625,360 575,360" fill="#fff" opacity="0.7"/>
+    <text id="label-tri-3" x="600" y="380" text-anchor="middle" class="label">T3</text>
+
+    <!-- Row 4 -->
+    <ellipse id="target-oval-1" class="shape" cx="400" cy="450" rx="30" ry="20" fill="#fff" opacity="0.7"/>
+    <text id="label-oval-1" x="400" y="455" text-anchor="middle" class="label">O1</text>
+
+    <ellipse id="target-oval-2" class="shape" cx="500" cy="450" rx="30" ry="20" fill="#fff" opacity="0.7"/>
+    <text id="label-oval-2" x="500" y="455" text-anchor="middle" class="label">O2</text>
+
+    <ellipse id="target-oval-3" class="shape" cx="600" cy="450" rx="30" ry="20" fill="#fff" opacity="0.7"/>
+    <text id="label-oval-3" x="600" y="455" text-anchor="middle" class="label">O3</text>
+  </g>
+
+  <!-- Instructions -->
+  <text x="400" y="550" text-anchor="middle" class="label" font-style="italic" fill="#666">
+    Click or hover over the colored shapes on the left to highlight their linked elements
+  </text>
+</svg>
+
+    </div>
+
+    
+    <script>
+        // Simple SVG zoom utility
+const SVGZoomUtil = {
+    zoomToElements: function(svg, elements, padding = 10, duration = 500) {
+        if (!elements || elements.length === 0) return;
+
+        const viewBox = svg.viewBox.baseVal;
+        const bbox = this.getUnionBBox(svg, elements);
+
+        if (!bbox) return;
+
+        const newViewBox = {
+            x: bbox.x - padding,
+            y: bbox.y - padding,
+            width: bbox.width + padding * 2,
+            height: bbox.height + padding * 2
+        };
+
+        this.animateViewBox(svg, viewBox, newViewBox, duration);
+    },
+
+    getUnionBBox: function(svg, elements) {
+        let minX = Infinity, minY = Infinity;
+        let maxX = -Infinity, maxY = -Infinity;
+
+        for (const elem of elements) {
+            try {
+                const bbox = elem.getBBox();
+                minX = Math.min(minX, bbox.x);
+                minY = Math.min(minY, bbox.y);
+                maxX = Math.max(maxX, bbox.x + bbox.width);
+                maxY = Math.max(maxY, bbox.y + bbox.height);
+            } catch (e) {
+                // Element might not support getBBox
+                continue;
+            }
+        }
+
+        if (!isFinite(minX)) return null;
+
+        return {
+            x: minX,
+            y: minY,
+            width: maxX - minX,
+            height: maxY - minY
+        };
+    },
+
+    animateViewBox: function(svg, from, to, duration) {
+        const startTime = performance.now();
+
+        function easeInOutQuad(t) {
+            return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        }
+
+        function animate(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = easeInOutQuad(progress);
+
+            const x = from.x + (to.x - from.x) * ease;
+            const y = from.y + (to.y - from.y) * ease;
+            const width = from.width + (to.width - from.width) * ease;
+            const height = from.height + (to.height - from.height) * ease;
+
+            svg.setAttribute('viewBox', `${x} ${y} ${width} ${height}`);
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+};
+    </script>
+    
+
+    <script>
+        (function() {
+            const PERSIST_ON_CLICK = true;
+            const ZOOM_ON_CLICK = false;
+            const DIM_OTHERS = false;
+            const ZOOM_WHEEL_DRAG = true;
+
+            const svg = document.querySelector('svg');
+            const sources = document.querySelectorAll('[data-links]');
+            let activeSource = null;
+
+            // Initialize zoom if enabled
+            
+            if (ZOOM_WHEEL_DRAG && typeof svgPanZoom !== 'undefined') {
+                svgPanZoom(svg, {
+                    zoomEnabled: true,
+                    controlIconsEnabled: false,
+                    fit: true,
+                    center: true
+                });
+            }
+            
+
+            function highlightLinks(source) {
+                const links = source.getAttribute('data-links');
+                if (!links) return;
+
+                const targetIds = links.split(',').map(s => s.trim());
+                const targets = [];
+
+                // Add highlight to source
+                source.classList.add('hl');
+
+                // Add highlight to targets
+                targetIds.forEach(id => {
+                    const target = document.getElementById(id);
+                    if (target) {
+                        target.classList.add('hl');
+                        targets.push(target);
+                    }
+                });
+
+                // Dim others if enabled
+                if (DIM_OTHERS) {
+                    const allElements = svg.querySelectorAll('[id]');
+                    allElements.forEach(elem => {
+                        if (!elem.classList.contains('hl')) {
+                            elem.classList.add('dimmed');
+                        }
+                    });
+                }
+
+                // Zoom to selection if enabled
+                if (ZOOM_ON_CLICK && typeof SVGZoomUtil !== 'undefined') {
+                    const elementsToZoom = [source, ...targets];
+                    SVGZoomUtil.zoomToElements(svg, elementsToZoom);
+                }
+            }
+
+            function clearHighlights() {
+                const highlighted = svg.querySelectorAll('.hl');
+                highlighted.forEach(elem => elem.classList.remove('hl'));
+
+                if (DIM_OTHERS) {
+                    const dimmed = svg.querySelectorAll('.dimmed');
+                    dimmed.forEach(elem => elem.classList.remove('dimmed'));
+                }
+            }
+
+            // Event handlers
+            sources.forEach(source => {
+                if (PERSIST_ON_CLICK) {
+                    // Click to toggle
+                    source.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (activeSource === source) {
+                            clearHighlights();
+                            activeSource = null;
+                        } else {
+                            clearHighlights();
+                            highlightLinks(source);
+                            activeSource = source;
+                        }
+                    });
+                } else {
+                    // Hover to highlight
+                    source.addEventListener('mouseenter', () => {
+                        clearHighlights();
+                        highlightLinks(source);
+                    });
+                    source.addEventListener('mouseleave', () => {
+                        clearHighlights();
+                    });
+                }
+
+                // Keyboard support for accessibility
+                
+            });
+
+            // Click outside to clear (for persist mode)
+            if (PERSIST_ON_CLICK) {
+                svg.addEventListener('click', () => {
+                    clearHighlights();
+                    activeSource = null;
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

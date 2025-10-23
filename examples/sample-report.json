@@ -1,0 +1,57 @@
+{
+  "sources": 4,
+  "links": 27,
+  "missingTargets": [],
+  "duplicateIds": {},
+  "unreferencedLinks": [],
+  "sourceTargetMap": {
+    "button-red": [
+      "target-circle-1",
+      "target-circle-2",
+      "target-circle-3",
+      "label-circle-1",
+      "label-circle-2",
+      "label-circle-3"
+    ],
+    "button-blue": [
+      "target-rect-1",
+      "target-rect-2",
+      "target-rect-3",
+      "label-rect-1",
+      "label-rect-2",
+      "label-rect-3"
+    ],
+    "button-green": [
+      "target-tri-1",
+      "target-tri-2",
+      "target-tri-3",
+      "label-tri-1",
+      "label-tri-2",
+      "label-tri-3"
+    ],
+    "button-multi": [
+      "target-oval-1",
+      "target-oval-2",
+      "target-oval-3",
+      "label-oval-1",
+      "label-oval-2",
+      "label-oval-3",
+      "target-circle-1",
+      "target-rect-1",
+      "target-tri-1"
+    ]
+  },
+  "variants": [
+    "static",
+    "d3",
+    "vue"
+  ],
+  "options": {
+    "persist": true,
+    "zoom_click": false,
+    "zoom_wheel": true,
+    "dim_others": false,
+    "highlight_style": "outline_brightness",
+    "a11y": false
+  }
+}
