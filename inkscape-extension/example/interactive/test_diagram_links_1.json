@@ -1,0 +1,14 @@
+{
+  "links": [
+    {
+      "source": "standalone-button",
+      "targets": [
+        "target-circle-1",
+        "text21",
+        "target-circle-2",
+        "text22"
+      ]
+    }
+  ],
+  "match": "auto"
+}

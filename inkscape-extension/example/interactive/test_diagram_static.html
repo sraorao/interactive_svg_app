@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive SVG - Static</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow: hidden;
+        }
+        #svg-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+        }
+        svg {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            cursor: default;
+        }
+        .hl {
+    stroke: currentColor !important;
+    stroke-width: 3 !important;
+    fill-opacity: 1;
+    vector-effect: non-scaling-stroke;
+}
+        
+        [data-links] {
+            cursor: pointer;
+        }
+        
+    </style>
+</head>
+<body>
+    <div id="svg-container">
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <title>Test Diagram for Link Mapper Extension</title>
+
+  <!-- Background -->
+  <rect width="800" height="600" fill="#f0f0f0"/>
+
+  <!-- Title -->
+  <text x="400" y="40" font-size="24" font-weight="bold" text-anchor="middle" fill="#333">
+    Interactive Link Mapper Test
+  </text>
+
+  <text x="400" y="70" font-size="14" text-anchor="middle" fill="#666">
+    Use this SVG to test the Inkscape extension
+  </text>
+
+  <!-- Instructions -->
+  <text x="50" y="110" font-size="12" fill="#444">
+    Instructions: Group elements for batch mode (e.g., Group 1, Group 2, Group 3 below)
+  </text>
+
+  <!-- Group 1: Button A with targets -->
+  <g id="link-group-1">
+    <!-- Source: Button A -->
+    <g id="button-A" data-links="panel-A1,panel-A2">
+      <rect x="50" y="150" width="100" height="50" rx="5" fill="#4CAF50" stroke="#2E7D32" stroke-width="2"/>
+      <text x="100" y="180" font-size="16" font-weight="bold" text-anchor="middle" fill="white">
+        Button A
+      </text>
+    </g>
+
+    <!-- Target: Panel A1 -->
+    <g id="panel-A1">
+      <rect x="250" y="140" width="120" height="70" rx="3" fill="#C8E6C9" stroke="#81C784" stroke-width="1"/>
+      <text x="310" y="170" font-size="14" text-anchor="middle" fill="#2E7D32">
+        Panel A1
+      </text>
+      <text x="310" y="190" font-size="10" text-anchor="middle" fill="#666">
+        (target)
+      </text>
+    </g>
+
+    <!-- Target: Panel A2 -->
+    <g id="panel-A2">
+      <rect x="400" y="140" width="120" height="70" rx="3" fill="#C8E6C9" stroke="#81C784" stroke-width="1"/>
+      <text x="460" y="170" font-size="14" text-anchor="middle" fill="#2E7D32">
+        Panel A2
+      </text>
+      <text x="460" y="190" font-size="10" text-anchor="middle" fill="#666">
+        (target)
+      </text>
+    </g>
+  </g>
+
+  <!-- Group 2: Button B with targets -->
+  <g id="link-group-2">
+    <!-- Source: Button B -->
+    <g id="button-B">
+      <rect x="50" y="260" width="100" height="50" rx="5" fill="#2196F3" stroke="#1565C0" stroke-width="2"/>
+      <text x="100" y="290" font-size="16" font-weight="bold" text-anchor="middle" fill="white">
+        Button B
+      </text>
+    </g>
+
+    <!-- Target: Panel B1 -->
+    <g id="panel-B1">
+      <rect x="250" y="250" width="120" height="70" rx="3" fill="#BBDEFB" stroke="#64B5F6" stroke-width="1"/>
+      <text x="310" y="280" font-size="14" text-anchor="middle" fill="#1565C0">
+        Panel B1
+      </text>
+      <text x="310" y="300" font-size="10" text-anchor="middle" fill="#666">
+        (target)
+      </text>
+    </g>
+
+    <!-- Target: Panel B2 -->
+    <g id="panel-B2">
+      <rect x="400" y="250" width="120" height="70" rx="3" fill="#BBDEFB" stroke="#64B5F6" stroke-width="1"/>
+      <text x="460" y="280" font-size="14" text-anchor="middle" fill="#1565C0">
+        Panel B2
+      </text>
+      <text x="460" y="300" font-size="10" text-anchor="middle" fill="#666">
+        (target)
+      </text>
+    </g>
+
+    <!-- Target: Panel B3 -->
+    <g id="panel-B3">
+      <rect x="550" y="250" width="120" height="70" rx="3" fill="#BBDEFB" stroke="#64B5F6" stroke-width="1"/>
+      <text x="610" y="280" font-size="14" text-anchor="middle" fill="#1565C0">
+        Panel B3
+      </text>
+      <text x="610" y="300" font-size="10" text-anchor="middle" fill="#666">
+        (target)
+      </text>
+    </g>
+  </g>
+
+  <!-- Group 3: Button C with targets -->
+  <g id="link-group-3">
+    <!-- Source: Button C -->
+    <g id="button-C">
+      <rect x="50" y="380" width="100" height="50" rx="5" fill="#FF9800" stroke="#E65100" stroke-width="2"/>
+      <text x="100" y="410" font-size="16" font-weight="bold" text-anchor="middle" fill="white">
+        Button C
+      </text>
+    </g>
+
+    <!-- Target: Panel C1 -->
+    <g id="panel-C1">
+      <rect x="250" y="370" width="120" height="70" rx="3" fill="#FFE0B2" stroke="#FFB74D" stroke-width="1"/>
+      <text x="310" y="400" font-size="14" text-anchor="middle" fill="#E65100">
+        Panel C1
+      </text>
+      <text x="310" y="420" font-size="10" text-anchor="middle" fill="#666">
+        (target)
+      </text>
+    </g>
+  </g>
+
+  <!-- Standalone elements for single mode testing -->
+  <text x="50" y="480" font-size="12" font-weight="bold" fill="#444">
+    Single Mode Test (select these individually):
+  </text>
+
+  <!-- Standalone button -->
+  <g id="standalone-button">
+    <rect x="50" y="500" width="100" height="40" rx="5" fill="#9C27B0" stroke="#6A1B9A" stroke-width="2"/>
+    <text x="100" y="525" font-size="14" font-weight="bold" text-anchor="middle" fill="white">
+      Solo Button
+    </text>
+  </g>
+
+  <!-- Standalone targets -->
+  <circle id="target-circle-1" cx="250" cy="520" r="30" fill="#E1BEE7" stroke="#BA68C8" stroke-width="1"/>
+  <text x="250" y="525" font-size="10" text-anchor="middle" fill="#6A1B9A">Circle 1</text>
+
+  <circle id="target-circle-2" cx="350" cy="520" r="30" fill="#E1BEE7" stroke="#BA68C8" stroke-width="1"/>
+  <text x="350" y="525" font-size="10" text-anchor="middle" fill="#6A1B9A">Circle 2</text>
+
+  <!-- Legend -->
+  <g id="legend">
+    <text x="550" y="480" font-size="12" font-weight="bold" fill="#444">
+      How to test:
+    </text>
+    <text x="550" y="500" font-size="11" fill="#666">
+      • Batch: Select all 3 groups above
+    </text>
+    <text x="550" y="518" font-size="11" fill="#666">
+      • Single: Select Solo Button + circles
+    </text>
+    <text x="550" y="536" font-size="11" fill="#666">
+      • Run: Extensions → Interactive SVG
+    </text>
+    <text x="550" y="554" font-size="11" fill="#666">
+      • Result: JSON in 'interactive' folder
+    </text>
+  </g>
+</svg>
+
+    </div>
+
+    
+
+    
+    <script>
+        // Simple SVG zoom utility
+const SVGZoomUtil = {
+    zoomToElements: function(svg, elements, padding = 10, duration = 500) {
+        if (!elements || elements.length === 0) return;
+
+        const viewBox = svg.viewBox.baseVal;
+        const bbox = this.getUnionBBox(svg, elements);
+
+        if (!bbox) return;
+
+        const newViewBox = {
+            x: bbox.x - padding,
+            y: bbox.y - padding,
+            width: bbox.width + padding * 2,
+            height: bbox.height + padding * 2
+        };
+
+        this.animateViewBox(svg, viewBox, newViewBox, duration);
+    },
+
+    getUnionBBox: function(svg, elements) {
+        let minX = Infinity, minY = Infinity;
+        let maxX = -Infinity, maxY = -Infinity;
+
+        for (const elem of elements) {
+            try {
+                const bbox = elem.getBBox();
+                minX = Math.min(minX, bbox.x);
+                minY = Math.min(minY, bbox.y);
+                maxX = Math.max(maxX, bbox.x + bbox.width);
+                maxY = Math.max(maxY, bbox.y + bbox.height);
+            } catch (e) {
+                // Element might not support getBBox
+                continue;
+            }
+        }
+
+        if (!isFinite(minX)) return null;
+
+        return {
+            x: minX,
+            y: minY,
+            width: maxX - minX,
+            height: maxY - minY
+        };
+    },
+
+    animateViewBox: function(svg, from, to, duration) {
+        const startTime = performance.now();
+
+        function easeInOutQuad(t) {
+            return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        }
+
+        function animate(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = easeInOutQuad(progress);
+
+            const x = from.x + (to.x - from.x) * ease;
+            const y = from.y + (to.y - from.y) * ease;
+            const width = from.width + (to.width - from.width) * ease;
+            const height = from.height + (to.height - from.height) * ease;
+
+            svg.setAttribute('viewBox', `${x} ${y} ${width} ${height}`);
+
+            if (progress < 1) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+};
+    </script>
+    
+
+    <script>
+        (function() {
+            const PERSIST_ON_CLICK = true;
+            const ZOOM_ON_CLICK = false;
+            const DIM_OTHERS = false;
+            const ZOOM_WHEEL_DRAG = true;
+            const INTERACTION_MODE = "one-way";
+
+            const svg = document.querySelector('svg');
+            let activeSource = null;
+
+            // Initialize zoom if enabled
+            
+            if (ZOOM_WHEEL_DRAG && typeof svgPanZoom !== 'undefined') {
+                svgPanZoom(svg, {
+                    zoomEnabled: true,
+                    controlIconsEnabled: false,
+                    fit: true,
+                    center: true
+                });
+            }
+            
+
+            function getLinksForElement(elem) {
+                // Get link IDs based on interaction mode
+                let linkIds = [];
+
+                if (INTERACTION_MODE === 'multi-way') {
+                    // Multi-way: get all connected elements
+                    const groupLinks = elem.getAttribute('data-links-group');
+                    if (groupLinks) {
+                        linkIds = groupLinks.split(',').map(s => s.trim());
+                    }
+                } else if (INTERACTION_MODE === 'two-way') {
+                    // Two-way: get forward and reverse links
+                    const forward = elem.getAttribute('data-links');
+                    const reverse = elem.getAttribute('data-links-reverse');
+
+                    if (forward) linkIds.push(...forward.split(',').map(s => s.trim()));
+                    if (reverse) linkIds.push(...reverse.split(',').map(s => s.trim()));
+                } else {
+                    // One-way (default): only forward links
+                    const links = elem.getAttribute('data-links');
+                    if (links) {
+                        linkIds = links.split(',').map(s => s.trim());
+                    }
+                }
+
+                return linkIds.filter(id => id);
+            }
+
+            function highlightLinks(source) {
+                const targetIds = getLinksForElement(source);
+                if (targetIds.length === 0) return;
+
+                const targets = [];
+
+                // Add highlight to source and all its children
+                source.classList.add('hl');
+                source.querySelectorAll('*').forEach(child => child.classList.add('hl'));
+
+                // Add highlight to targets and all their children
+                targetIds.forEach(id => {
+                    const target = document.getElementById(id);
+                    if (target) {
+                        target.classList.add('hl');
+                        // Also highlight all children (for group elements)
+                        target.querySelectorAll('*').forEach(child => child.classList.add('hl'));
+                        targets.push(target);
+                    }
+                });
+
+                // Dim others if enabled
+                if (DIM_OTHERS) {
+                    const allElements = svg.querySelectorAll('[id]');
+                    allElements.forEach(elem => {
+                        if (!elem.classList.contains('hl')) {
+                            elem.classList.add('dimmed');
+                        }
+                    });
+                }
+
+                // Zoom to selection if enabled
+                if (ZOOM_ON_CLICK && typeof SVGZoomUtil !== 'undefined') {
+                    const elementsToZoom = [source, ...targets];
+                    SVGZoomUtil.zoomToElements(svg, elementsToZoom);
+                }
+            }
+
+            function clearHighlights() {
+                const highlighted = svg.querySelectorAll('.hl');
+                highlighted.forEach(elem => elem.classList.remove('hl'));
+
+                if (DIM_OTHERS) {
+                    const dimmed = svg.querySelectorAll('.dimmed');
+                    dimmed.forEach(elem => elem.classList.remove('dimmed'));
+                }
+            }
+
+            // Get all interactive elements based on mode
+            function getInteractiveElements() {
+                let selector = '[data-links]';
+                if (INTERACTION_MODE === 'two-way') {
+                    selector = '[data-links], [data-links-reverse]';
+                } else if (INTERACTION_MODE === 'multi-way') {
+                    selector = '[data-links-group]';
+                }
+                return document.querySelectorAll(selector);
+            }
+
+            const interactiveElements = getInteractiveElements();
+
+            // Event handlers
+            interactiveElements.forEach(elem => {
+                // Make interactive elements look clickable
+                elem.style.cursor = 'pointer';
+
+                // Hover to highlight (always enabled)
+                elem.addEventListener('mouseenter', () => {
+                    // Only highlight on hover if no persistent source is active
+                    if (!activeSource) {
+                        highlightLinks(elem);
+                    }
+                });
+
+                elem.addEventListener('mouseleave', () => {
+                    // Only clear on hover-out if no persistent source is active
+                    if (!activeSource) {
+                        clearHighlights();
+                    }
+                });
+
+                // Click to toggle (if persist enabled)
+                if (PERSIST_ON_CLICK) {
+                    elem.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if (activeSource === elem) {
+                            clearHighlights();
+                            activeSource = null;
+                        } else {
+                            clearHighlights();
+                            highlightLinks(elem);
+                            activeSource = elem;
+                        }
+                    });
+                }
+
+                // Keyboard support for accessibility
+                
+            });
+
+            // Click outside to clear (for persist mode)
+            if (PERSIST_ON_CLICK) {
+                svg.addEventListener('click', () => {
+                    clearHighlights();
+                    activeSource = null;
+                });
+            }
+
+            
+        })();
+    </script>
+</body>
+</html>

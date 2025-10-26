@@ -1,0 +1,25 @@
+{
+  "sources": 1,
+  "links": 2,
+  "missingTargets": [],
+  "duplicateIds": {},
+  "unreferencedLinks": [],
+  "sourceTargetMap": {
+    "button-A": [
+      "panel-A1",
+      "panel-A2"
+    ]
+  },
+  "variants": [
+    "static",
+    "d3"
+  ],
+  "options": {
+    "persist": true,
+    "zoom_click": false,
+    "zoom_wheel": true,
+    "dim_others": false,
+    "highlight_style": "outline",
+    "a11y": false
+  }
+}

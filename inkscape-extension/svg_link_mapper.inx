@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<inkscape-extension xmlns="http://www.inkscape.org/namespace/inkscape/extension">
+    <name>Generate Link Mapping</name>
+    <id>org.interactive-svg.link-mapper</id>
+
+    <param name="file_mode" type="optiongroup" appearance="combo" gui-text="File handling:">
+        <option value="overwrite">Overwrite last JSON</option>
+        <option value="append">Append to last JSON</option>
+        <option value="new">Create new JSON (with versioning)</option>
+    </param>
+
+    <param name="filename" type="string" gui-text="Custom filename (optional):"></param>
+
+    <param name="source_position" type="optiongroup" appearance="combo" gui-text="Source element in group:">
+        <option value="first">First element (top/front)</option>
+        <option value="last">Last element (bottom/back)</option>
+    </param>
+
+    <param name="match_mode" type="optiongroup" appearance="combo" gui-text="Match mode:">
+        <option value="auto">Auto</option>
+        <option value="id">ID only</option>
+        <option value="selector">CSS Selector</option>
+    </param>
+
+    <param name="info" type="description" xml:space="preserve">
+File handling modes:
+• Overwrite (default): Replaces links in most recently modified JSON
+  (creates new file if none exists)
+• Append: Adds new links to most recent JSON (skips duplicate sources)
+• Create new: Always creates a new versioned file
+
+Source element in group:
+• First element: Top-most in stacking order (default)
+• Last element: Bottom-most in stacking order
+
+The most recent JSON is found by file modification time.
+Custom filename only applies to "Create new" mode.
+
+Selection modes:
+• Loose elements only → Single link (first = source)
+• Groups in selection → Batch mode (each group = one link)
+
+The JSON file will be created in an 'interactive' subfolder.
+    </param>
+
+    <effect needs-document="true">
+        <object-type>all</object-type>
+        <effects-menu>
+            <submenu name="Interactive SVG"/>
+        </effects-menu>
+    </effect>
+
+    <script>
+        <command location="inx" interpreter="python">svg_link_mapper.py</command>
+    </script>
+</inkscape-extension>

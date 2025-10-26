@@ -1,0 +1,11 @@
+{
+  "links": [
+    {
+      "source": "rect19",
+      "targets": [
+        "text20"
+      ]
+    }
+  ],
+  "match": "auto"
+}

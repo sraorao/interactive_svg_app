@@ -1,0 +1,12 @@
+{
+  "links": [
+    {
+      "source": "button-A",
+      "targets": [
+        "panel-A1",
+        "panel-A2"
+      ]
+    }
+  ],
+  "match": "auto"
+}
